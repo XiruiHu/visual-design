@@ -1,0 +1,1241 @@
+/* ============================================================
+ * style.css — Xirui Hu Portfolio · Mobile-first
+ * ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@font-face {
+  font-family: 'GuDianKeBen';
+  src: url('./brand_assests/AaGuDianKeBenSongYouMoBan/AaGuDianKeBenSongYouMoBan-2.ttf') format('truetype');
+  font-weight: normal; font-style: normal;
+}
+@font-face {
+  font-family: 'Angela';
+  src: url('./brand_assests/AaGuDianKeBenSongYouMoBan/angela.otf') format('opentype');
+  font-weight: normal; font-style: normal;
+}
+@font-face {
+  font-family: 'SanJiHuaChao';
+  src: url('./brand_assests/Assets/SanJiHuaChaoTi-Cu-2.ttf') format('truetype');
+  font-weight: normal; font-style: normal;
+}
+@font-face {
+  font-family: 'AlternateGothic';
+  src: url('./brand_assests/Alternate Gothic No3 D Regular.otf') format('opentype');
+  font-weight: normal; font-style: normal;
+}
+
+/* ── RESET ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+/* ── BODY ──────────────────────────────────────────────────── */
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  background: linear-gradient(to bottom, #EFCB01 0%, #EFCB01 3%, #E6DACA 10%, #E6DACA 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  color: #2A3A2A;
+}
+
+/* ── CURTAIN ───────────────────────────────────────────────── */
+#curtain-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 9999;
+  background: #E6DACA;
+  overflow: hidden;
+}
+#curtain-canvas { position: absolute; top: 0; left: 0; }
+
+/* ── PAGE TRANSITION VEIL (every page) ────────────────────────
+   a plain cream veil used for cross-page navigation. the reveal-on-
+   load fade is done as a pure CSS animation (fill-mode forwards) so
+   it works even if page-transitions.js fails to load — JS only adds
+   .is-covering right before navigating away, as an enhancement. index
+   .html opts out of the on-load reveal (no .veil-active on its body)
+   since its own bead curtain already covers that initial reveal. */
+#page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #E6DACA;
+  opacity: 0;
+  pointer-events: none;
+}
+body.veil-active #page-veil {
+  animation: page-veil-reveal 0.5s ease forwards;
+}
+@keyframes page-veil-reveal {
+  0%   { opacity: 1; pointer-events: all; }
+  100% { opacity: 0; pointer-events: none; }
+}
+#page-veil.is-covering {
+  opacity: 1;
+  pointer-events: all;
+  transition: opacity 0.4s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.veil-active #page-veil { animation: none; opacity: 0; }
+  #page-veil.is-covering { transition: none; }
+}
+
+/* ── NAV ───────────────────────────────────────────────────── */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 56px;
+  background: transparent;
+  gap: 0;
+}
+
+.nav-blur-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 160%;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: transparent;
+  -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.nav-logo {
+  height: 30px;
+  width: auto;
+  flex-shrink: 0;
+  margin-right: 10px;
+  position: relative;
+  z-index: 2;
+  transition: filter 0.3s ease;
+}
+
+/* ── NAV over red sections ─────────────────────────────────────
+   The fixed nav is transparent and its logo / links / beads /
+   hamburger are all the same red as the "Today's Special" block.
+   When the nav overlaps a red-background section it goes red-on-red
+   and disappears. main.js samples what's under the nav on scroll and
+   toggles .nav-on-red on #nav; here we flip every nav element to
+   cream so it stays visible. */
+#nav.nav-on-red .nav-logo        { filter: brightness(0) invert(1); }
+#nav.nav-on-red .nav-hamburger span { background: #FAEFE0; }
+#nav.nav-on-red .nav-link        { color: #FAEFE0; }
+#nav.nav-on-red .nav-bead        { background: #FAEFE0; }
+#nav.nav-on-red .nav-thread      { background: rgba(250, 239, 224, 0.55); }
+
+/* ── HAMBURGER ─────────────────────────────────────────────── */
+.nav-hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  margin-left: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #b62824;
+  transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── MOBILE MENU ───────────────────────────────────────────── */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: #E6DACA;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-menu.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.mobile-menu-link {
+  font-family: 'Angela', 'EB Garamond', serif;
+  font-size: clamp(40px, 12vw, 64px);
+  color: #b62824;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  transition: opacity 0.15s ease;
+}
+
+.mobile-menu-link:hover  { opacity: 0.6; }
+.mobile-menu-link:active { opacity: 0.4; }
+
+/* ── DESKTOP-ONLY NAV ELEMENTS (injected by JS) ────────────── */
+.nav-fill, .nav-link-row, .nav-sep { display: none; }
+
+/* ── HERO ──────────────────────────────────────────────────── */
+#hero {
+  position: relative;
+  width: 100%;
+  height: min(52vw, 80vh);
+  margin-top: 72px;
+  background: transparent;
+  overflow: visible;
+}
+
+.hero-inner {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-subtitle {
+  position: absolute;
+  left: 36.90%;
+  top: 1.5vw;
+  width: 26.12%;
+  height: 1.29vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(7px, 0.9vw, 16px);
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: #b62824;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hero-img {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  object-position: top left;
+  pointer-events: none;
+  display: block;
+}
+
+.hero-xirui-hu      { left: 39.07%; top:  5.16vw; width: 21.48%; z-index: 3; }
+.hero-profile-photo { left: 40.87%; top: 11.02vw; width: 18.26%; z-index: 2; }
+.hero-chinese-name  { left: 41.79%; top: 29.66vw; width: 16.46%; }
+.hero-pay-first     { left: 20.84%; top:  7.99vw; width:  2.74%; }
+.hero-no-smoking    { left: 10.83%; top: 11.34vw; width:  2.31%; }
+.hero-table-l       { left:  5.35%; top: 16.76vw; width: 21.70%; }
+.hero-sticker       { left: 84.80%; top: 10.48vw; width:  7.94%; }
+.hero-table-r       { left: 72.23%; top: 15.28vw; width: 19.75%; }
+
+/* .hero-table-r is now a wrapper div (not an <img>) so the LinkedIn
+   sign can be its own hoverable layer on top of the plain table
+   illustration. it still inherits position/height/pointer-events:none
+   from .hero-img above — pointer-events is re-enabled only on the
+   hotspot itself below. */
+.hero-table-r-base { display: block; width: 100%; height: auto; }
+
+/* positioned to match exactly where the sign sits in the original
+   flattened illustration: bbox (163,51,381,415) on the 1310×1510
+   table canvas → 12.44% / 3.38% / 16.64% of the table image's box */
+.hero-linkedin-hotspot {
+  position: absolute;
+  left: 12.44%;
+  top: 3.38%;
+  width: 16.64%;
+  display: block;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 2;
+  text-decoration: none;
+}
+
+.hero-linkedin-hotspot img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+  animation: hero-linkedin-sway 7s ease-in-out infinite;
+}
+
+/* tiny idle sway — pivots from the base of the sign, like it's
+   wobbling on the table, to catch the eye before the visitor hovers.
+   the wiggle itself is a slow rock through the first ~2s of a 7s
+   cycle, then rests at 0deg until the next burst, so it reads as
+   intermittent rather than a constant back-and-forth. */
+@keyframes hero-linkedin-sway {
+  0%, 100% { transform: rotate(0deg); }
+  7%       { transform: rotate(-3deg); }
+  16%      { transform: rotate(3deg); }
+  23%      { transform: rotate(-3deg); }
+  29%      { transform: rotate(0deg); }
+}
+
+.hero-linkedin-hotspot:hover img,
+.hero-linkedin-hotspot:focus-visible img {
+  animation: hero-linkedin-hover-swing 0.5s ease-in-out;
+}
+
+/* a quick little swing on hover/focus, replacing the idle sway rather
+   than just freezing it flat — settles back upright once it's done. */
+@keyframes hero-linkedin-hover-swing {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-6deg); }
+  55%  { transform: rotate(5deg); }
+  80%  { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* glass-like glint — a single, slow diagonal streak of light drifting
+   across the sign, clipped to its own silhouette (via mask-image using
+   the same artwork) so it looks like a reflection catching the card
+   rather than a rectangle floating over it. a clip-path further limits
+   it to the rectangle of the card face itself (the top ~85.2% of the
+   asset, per the pixel scan of Linkedin2x@2x.png's alpha channel),
+   excluding the wooden base/stand below. one slow pass per cycle, then
+   it rests before the next one — never a continuous shimmer. */
+.hero-linkedin-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-mask-image: url('./brand_assests/Assets/Linkedin2x@2x.png');
+  mask-image: url('./brand_assests/Assets/Linkedin2x@2x.png');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-clip-path: inset(0 0 14.84% 0);
+  clip-path: inset(0 0 14.84% 0);
+  background: linear-gradient(115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.55) 46%,
+    #fff 50%,
+    rgba(255, 255, 255, 0.55) 54%,
+    transparent 62%);
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  animation: hero-linkedin-shine 10s linear infinite;
+}
+
+/* most of the travel range is "dead" (band fully off the sign, either
+   side) — those stretches are covered quickly so the time budget goes
+   into a slow, multi-second crawl through the part where the band is
+   actually crossing the artwork. the 50%->51% reset uses a step (not
+   linear) timing function, otherwise it interpolates backwards through
+   220%->-140% in 0.1s, which drags the band back across the visible
+   zone for an instant and reads as a twitch right as the sweep ends. */
+@keyframes hero-linkedin-shine {
+  0%          { background-position: -140% -140%; }
+  5%          { background-position:    0%    0%; }
+  45%         { background-position:   80%   80%; }
+  50%         { background-position:  220%  220%; animation-timing-function: step-end; }
+  51%, 100%   { background-position: -140% -140%; }
+}
+
+.hero-linkedin-hotspot:hover .hero-linkedin-shine,
+.hero-linkedin-hotspot:focus-visible .hero-linkedin-shine {
+  animation-play-state: paused;
+  background-position: -140% -140%;
+}
+
+.hero-linkedin-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  margin-bottom: 10px;
+  transform: translate(-50%, 6px);
+  white-space: nowrap;
+  background: #b62824;
+  color: #FAEFE0;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(9px, 0.78vw, 13px);
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 3;
+}
+.hero-linkedin-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #b62824;
+}
+
+.hero-linkedin-hotspot:hover .hero-linkedin-tooltip,
+.hero-linkedin-hotspot:focus-visible .hero-linkedin-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-linkedin-hotspot img { animation: none; }
+  .hero-linkedin-shine { animation: none; background-position: -140% -140%; }
+}
+
+.hero-order-label {
+  position: absolute;
+  left: 50%;
+  top: 38vw;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+}
+
+.hero-order-text {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(8px, 0.85vw, 14px);
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: #b62824;
+}
+
+.hero-arrow {
+  display: block;
+  line-height: 1;
+  animation: bounce-down 1.5s ease-in-out infinite;
+}
+
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0);   opacity: 1;   }
+  50%       { transform: translateY(7px); opacity: 0.5; }
+}
+
+/* ── ABOUT ─────────────────────────────────────────────────── */
+#about {
+  padding: 80px 20px 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.about-inner {
+  position: relative;
+  width: 100%;
+  max-width: calc(1200px - 40px);
+  background: #E6DACA;
+  border: 2px solid #b62824;
+  padding: 36px 24px;
+}
+
+.about-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-eyebrow {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(182,40,36,0.55);
+  margin-bottom: -8px;
+}
+
+.about-title {
+  font-family: 'Angela', serif;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1;
+  color: #b62824;
+  margin: 0;
+}
+
+.about-body {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #2A3A2A;
+}
+
+.about-header-row {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.about-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* a little bowl of tools sitting beside the intro copy — hidden on
+   mobile, there's no room for it there. the wrap holds both layers:
+   the oval opening (rim, on top) and the bowl body (behind, overlapping
+   the oval's lower half so the two read as one vessel). */
+.about-tools-bowl-wrap {
+  display: none;
+  position: relative;
+}
+
+.about-tools-bowl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+}
+
+.about-tools-bowl-rim {
+  position: absolute;
+  inset: 10%;
+  border-radius: 50%;
+  border: 1px solid rgba(250, 239, 224, 0.35);
+  pointer-events: none;
+}
+
+.about-tools-bowl-body {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 81%;
+  transform: translateX(-50%);
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+}
+
+.tool-chip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'EB Garamond', serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #FAEFE0;
+  cursor: grab;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.2);
+  transform: translate(-50%, -50%) scale(1);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.18s ease;
+}
+
+.tool-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+/* these six carry their own baked-in icon art — don't clip them into
+   the circular badge shape the text chip uses */
+.tool-chip--figma,
+.tool-chip--ae,
+.tool-chip--ai,
+.tool-chip--ps,
+.tool-chip--maya,
+.tool-chip--procreate {
+  border-radius: 22%;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+
+.tool-chip:hover { transform: translate(-50%, -50%) scale(1.15); }
+
+.tool-chip.is-dragging {
+  cursor: grabbing;
+  transform: translate(-50%, -50%) scale(1.25);
+  z-index: 5;
+  transition: none;
+}
+
+.tool-chip:focus-visible {
+  outline: 2px solid #FAEFE0;
+  outline-offset: 2px;
+}
+
+.tool-chip--code { background: linear-gradient(160deg, #1c1c1c, #3a3a3a); border-radius: 22%; font-family: 'Menlo', 'Courier New', monospace; font-size: 13px; }
+
+.about-cta {
+  display: inline-block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b62824;
+  text-decoration: none;
+  border-bottom: 1.5px solid #b62824;
+  padding-bottom: 3px;
+  margin-top: 4px;
+  transition: opacity 0.15s ease;
+}
+.about-cta:hover { opacity: 0.7; }
+
+.about-skills-outer { padding-top: 16px; }
+
+.about-skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.about-skill-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-skill-head {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(182,40,36,0.55);
+}
+
+.about-skill-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-skill-list li {
+  font-family: 'EB Garamond', serif;
+  font-size: 17px;
+  color: #2A3A2A;
+  line-height: 1.3;
+}
+
+.about-skill-col--strengths { max-width: 260px; }
+
+/* ── MENU ──────────────────────────────────────────────────── */
+#menu {
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(40px, 10vw, 120px);
+  padding-inline: 20px;
+  padding-bottom: 60px;
+}
+
+.menu-card {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Row 1: Today's Special ── */
+.menu-row-special {
+  background: #b62824;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  position: relative;
+  margin: 0 20px;
+  padding: 20px;
+}
+
+.menu-today-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 0;
+  text-align: center;
+  border: 2px solid #E6DACA;
+}
+
+.menu-today-label {
+  font-family: 'Angela', serif;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 1;
+  color: #FAEFE0;
+  margin-bottom: -10px;
+}
+
+.menu-special-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.menu-cover-special {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-special-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 8px 20px;
+}
+
+.menu-project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Row divider ── */
+.menu-row-divider { height: 48px; }
+
+/* ── Row 2: Two projects ── */
+.menu-row-side {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding: 0 20px;
+}
+
+.menu-divider-v { display: none; }
+
+.menu-side-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.menu-cover-side {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-side-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Row 2 sits on cream bg — override text colours */
+.menu-row-side .menu-eyebrow { color: rgba(182,40,36,0.65); }
+.menu-row-side .menu-proj-title { color: #2A3A2A; }
+.menu-row-side .menu-blurb { color: #2A3A2A; }
+.menu-row-side .menu-price { color: #2A3A2A; }
+.menu-row-side .menu-order-btn { background: #b62824; color: #FAEFE0; }
+.menu-row-side .menu-order-btn:active { background: #8a1e1b; }
+
+.menu-eyebrow {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #FAEFE0;
+  letter-spacing: 0.28em;
+}
+
+.menu-proj-title {
+  font-family: 'EB Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(26px, 7vw, 35px);
+  color: #FAEFE0;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.menu-proj-title--sm { font-size: clamp(22px, 6vw, 28px); }
+
+.menu-blurb {
+  font-family: 'EB Garamond', serif;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.45;
+  color: #FAEFE0;
+}
+
+.menu-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+}
+
+.menu-price {
+  font-family: 'Angela', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 22px;
+  color: #FAEFE0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menu-price svg { display: block; flex-shrink: 0; }
+
+.menu-order-btn {
+  background: #FAEFE0;
+  color: #b62824;
+  border: none;
+  text-decoration: none;
+  border-radius: 4px;
+  padding: 8px 20px;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.18);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+.menu-order-btn:hover  { transform: translateY(-2px); box-shadow: 0 5px 0 rgba(0,0,0,0.18); }
+.menu-order-btn:active { background: #E0D2C0; transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,0.18); transition: none; }
+
+/* ── CHECKOUT ──────────────────────────────────────────────── */
+#checkout {
+  position: relative;
+  padding: 80px 20px 60px;
+  overflow: visible;
+}
+
+.checkout-inner {
+  max-width: calc(1200px - 40px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.checkout-form-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.checkout-title {
+  font-family: 'Angela', serif;
+  font-weight: 400;
+  font-size: clamp(34px, 9vw, 56px);
+  line-height: 1.0;
+  color: #b62824;
+  margin: 0 0 36px;
+}
+
+.checkout-fields { display: flex; flex-direction: column; }
+
+.checkout-field {
+  border-bottom: 1.5px solid rgba(182,40,36,0.3);
+  padding-bottom: 8px;
+  margin-bottom: 28px;
+}
+
+.checkout-field--last { margin-bottom: 32px; }
+
+.checkout-label {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(182,40,36,0.55);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.checkout-input {
+  font-family: 'EB Garamond', serif;
+  font-size: 20px;
+  line-height: 1.4;
+  color: #2A3A2A;
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 0;
+}
+
+.checkout-btn {
+  align-self: flex-start;
+  background: #b62824;
+  color: #FAEFE0;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 28px;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.checkout-btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0,0,0,0.15); }
+.checkout-btn:active { transform: translateY(0); box-shadow: 0 2px 0 rgba(0,0,0,0.15); transition: none; }
+.checkout-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Image hidden on mobile */
+.checkout-img-col { display: none; }
+
+.checkout-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+  pointer-events: none;
+  display: block;
+}
+
+/* ── FORM FEEDBACK ─────────────────────────────────────────── */
+.checkout-success {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  color: #b62824;
+  margin-bottom: 24px;
+}
+
+.checkout-success[hidden] { display: none; }
+
+.checkout-form-error {
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  color: #b62824;
+  margin-bottom: 12px;
+}
+
+.checkout-field-error {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: rgba(182,40,36,0.55);
+  margin-top: 4px;
+}
+
+/* ── TESTIMONIALS ──────────────────────────────────────────── */
+#testimonials {
+  position: relative;
+  z-index: 2;
+  padding: 20px 20px 120px;
+}
+
+.testimonials-inner {
+  max-width: calc(1200px - 40px);
+  margin: 0 auto;
+}
+
+.testimonials-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.testimonials-eyebrow {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(182,40,36,0.55);
+}
+
+.testimonials-title {
+  font-family: 'Angela', serif;
+  font-weight: 400;
+  font-size: clamp(34px, 9vw, 56px);
+  line-height: 1.0;
+  color: #b62824;
+  margin: 0;
+}
+
+.testimonials-lead {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #2A3A2A;
+}
+
+.testimonials-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.testimonial-card {
+  background: #E6DACA;
+  border: 2px solid #b62824;
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.testimonial-rating {
+  display: block;
+  flex-shrink: 0;
+}
+
+.testimonial-quote {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #2A3A2A;
+  margin: 0;
+}
+
+.testimonial-by {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+}
+
+.testimonial-name {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #b62824;
+}
+
+.testimonial-role {
+  font-family: 'EB Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: rgba(42,58,42,0.7);
+}
+
+/* ── FOOTER ────────────────────────────────────────────────── */
+#footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 10;
+  background: #b62824;
+  color: #F2E6D6;
+  font-family: 'EB Garamond', serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-top: 1px solid rgba(168,54,45,0.55);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+
+#footer.visible { transform: translateY(0); }
+
+.footer-year { font-size: 18px; }
+
+/* ============================================================
+ * DESKTOP — min-width: 768px
+ * ============================================================ */
+@media (min-width: 768px) {
+
+  /* Nav */
+  #nav { height: 60px; }
+  .nav-logo { height: 34px; }
+  .nav-hamburger { display: none; }
+  .mobile-menu { display: none; }
+
+  /* Desktop nav strands (injected by JS) */
+  .nav-fill     { display: flex; }
+  .nav-link-row { display: flex; }
+  .nav-sep      { display: flex; }
+
+  /* Nav strand elements */
+  .nav-strand {
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .nav-thread {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    background: #3a1a18;
+    z-index: 0;
+  }
+  .nav-bead {
+    position: relative;
+    z-index: 1;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #b62824;
+    transition: background-color 0.3s ease;
+  }
+  .nav-double-strand { display: flex; gap: 3px; flex-shrink: 0; }
+  .nav-fill {
+    flex: 1; min-width: 0;
+    overflow: hidden;
+    align-self: stretch;
+    gap: 9px;
+  }
+  .nav-link-row {
+    flex-shrink: 0;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .nav-link {
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #b62824;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 0 12px;
+    background: transparent;
+    display: inline-flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 1em;
+    line-height: 1;
+    transition: color 0.3s ease;
+  }
+
+  .nav-link-en,
+  .nav-link-cn {
+    display: block;
+    flex-shrink: 0;
+    line-height: 1;
+    text-align: center;
+    transition: transform 0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .nav-link-cn {
+    font-family: 'GuDianKeBen', serif;
+    text-transform: none;
+    letter-spacing: 0.06em;
+  }
+
+  .nav-link:hover .nav-link-en,
+  .nav-link:hover .nav-link-cn {
+    transform: translateY(-100%);
+  }
+
+  /* Hero */
+  #hero { margin-top: 104px; }
+
+  /* About */
+  #about { padding: 120px 40px 80px; }
+  .about-inner { padding: 64px 80px; max-width: calc(1200px - 160px); }
+  .about-skills-grid { gap: 52px; }
+  .about-body { font-size: 20px; }
+  .about-skill-list li { font-size: 19px; }
+
+  .about-header-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .about-copy { flex: 1 1 60%; }
+  .about-tools-bowl-wrap {
+    display: block;
+    flex: 0 0 auto;
+    width: clamp(200px, 24vw, 270px);
+    aspect-ratio: 1 / 1;
+  }
+  .about-tools-bowl {
+    aspect-ratio: 4 / 3;
+    border-radius: 50%;
+    background: #b62824;
+    border: 3px solid #b62824;
+    border-bottom-style: none;
+  }
+
+  /* Menu */
+  #menu { padding-inline: 40px; padding-bottom: 80px; }
+  .menu-row-special {
+    margin: 0 80px;
+    padding: 36px;
+  }
+  .menu-special-content { flex-direction: row; align-items: stretch; gap: 40px; }
+  .menu-cover-special { flex: 0 0 55%; width: 55%; }
+  .menu-special-bottom { flex: 1; justify-content: space-between; min-width: 0; padding: 4px 0 4px; }
+  .menu-row-divider { height: 72px; }
+  .menu-row-side {
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0 48px;
+    padding: 0 80px;
+  }
+  .menu-divider-v {
+    display: block;
+    width: 1px;
+    align-self: stretch;
+    background: rgba(182,40,36,0.20);
+  }
+
+  /* Checkout */
+  #checkout { padding: 120px 40px 60px; }
+  .checkout-inner { max-width: calc(1200px - 160px); flex-direction: row; align-items: stretch; gap: 60px; }
+  .checkout-form-col { flex: 0 0 40%; }
+  .checkout-field--last { margin-bottom: 40px; }
+  .checkout-img-col { display: flex; flex: 1; align-items: stretch; }
+
+  /* Testimonials */
+  #testimonials { padding: 40px 40px 200px; }
+  .testimonials-inner { max-width: calc(1200px - 160px); }
+  .testimonials-head { margin-bottom: 56px; }
+  .testimonials-lead { font-size: 20px; }
+  .testimonials-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .testimonial-quote { font-size: 17px; }
+
+  /* Footer */
+  #footer { padding: 18px 64px; font-size: 14px; }
+}

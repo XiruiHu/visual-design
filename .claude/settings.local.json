@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(npm run)",
+      "Read",
+      "Bash(git commit*)",
+      "Bash(npm run*)",
+      "Bash(git add*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(python3 -m http.server 8942)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --incognito --screenshot=\"/private/tmp/claude-501/-Users-xiruihu-Downloads-Portfolio-Xirui-Hu---Portfolio/41dc5d54-d9f5-4008-9ea5-b129a69f49bd/scratchpad/fullwidth.png\" --window-size=1800,1000 \"http://localhost:8942/blink-box-case-study.html?n=17\")",
+      "Bash(pkill -f \"http.server 8958\")",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-xiruihu-Downloads-Portfolio-Xirui-Hu---Portfolio/e8e44cda-e85b-48f1-97c6-4a5459b44a8a/scratchpad/taskflow_preview.png --window-size=2200,1400 --virtual-time-budget=3000 --default-background-color=00000000 file:///private/tmp/claude-501/-Users-xiruihu-Downloads-Portfolio-Xirui-Hu---Portfolio/e8e44cda-e85b-48f1-97c6-4a5459b44a8a/scratchpad/preview.html)",
+      "Bash(sed -i '' 's/font-size=\"38\"/font-size=\"34\"/' /private/tmp/claude-501/-Users-xiruihu-Downloads-Portfolio-Xirui-Hu---Portfolio/e8e44cda-e85b-48f1-97c6-4a5459b44a8a/scratchpad/preview.html)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-xiruihu-Downloads-Portfolio-Xirui-Hu---Portfolio/e8e44cda-e85b-48f1-97c6-4a5459b44a8a/scratchpad/taskflow_preview2.png --window-size=2200,1400 --virtual-time-budget=3000 file:///private/tmp/claude-501/-Users-xiruihu-Downloads-Portfolio-Xirui-Hu---Portfolio/e8e44cda-e85b-48f1-97c6-4a5459b44a8a/scratchpad/preview.html)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless --disable-gpu --screenshot=/private/tmp/claude-501/-Users-xiruihu-Downloads-Portfolio-Xirui-Hu---Portfolio/e8e44cda-e85b-48f1-97c6-4a5459b44a8a/scratchpad/full_page.png --window-size=1600,4200 --virtual-time-budget=4000 http://localhost:8934/blink-box-case-study.html)"
+    ],
+    "deny": [
+      "Bash(rm -rf*)",
+      "Read(./.env)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)",
+      "Read(./secrets/**)"
+    ],
+    "ask": [
+      "Bash(git push*)"
+    ]
+  }
+}

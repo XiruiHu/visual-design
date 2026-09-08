@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xirui Hu — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── PAGE TRANSITION VEIL (outbound nav only — the bead curtain
+     below already handles this page's own reveal) ── -->
+<div id="page-veil" aria-hidden="true"></div>
+
+<!-- ── BEAD CURTAIN OVERLAY ── -->
+<div id="curtain-overlay">
+  <canvas id="curtain-canvas"></canvas>
+</div>
+
+<!-- ── NAV (desktop strands injected by main.js) ── -->
+<nav id="nav">
+  <div class="nav-blur-bg"></div>
+  <img
+    class="nav-logo"
+    src="./brand_assests/AaGuDianKeBenSongYouMoBan/NewNewNewLogo.png"
+    alt="Xirui Hu"
+  >
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav class="mobile-menu-nav">
+    <a href="#" class="mobile-menu-link" data-section="Work">Work</a>
+    <a href="#" class="mobile-menu-link" data-section="About">About</a>
+    <a href="#" class="mobile-menu-link" data-section="Resume">Resume</a>
+    <a href="#" class="mobile-menu-link" data-section="Email Me">Email Me</a>
+  </nav>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-subtitle">UX/UI, VISUAL DESIGNER</div>
+
+    <img class="hero-img hero-xirui-hu"      src="./brand_assests/Assets/XIRUI%20HU@2x.png"                                   alt="XIRUI HU">
+    <img class="hero-img hero-profile-photo" src="./brand_assests/Assets/Middle%20Profile%20Photo@2x.png"                    alt="Xirui Hu">
+    <img class="hero-img hero-chinese-name"  src="./brand_assests/Assets/Chinese%20Name@2x.png"                              alt="胡希瑞">
+    <img class="hero-img hero-pay-first"     src="./brand_assests/Assets/Four%20Vertical%20Chinese%20Characters@2x.png"      alt="" data-parallax="shrink">
+    <img class="hero-img hero-no-smoking"    src="./brand_assests/Assets/No%20Smoking%20Sign@2x.png"                         alt="" data-parallax="shrink">
+    <img class="hero-img hero-table-l"       src="./brand_assests/Assets/Left%20Side%20Table%20and%20Chairs@2x.png"          alt="" data-parallax="shrink">
+    <img class="hero-img hero-sticker"       src="./brand_assests/Assets/Portfolio%20Sticker@2x.png"                         alt="" data-parallax="shrink">
+    <div class="hero-img hero-table-r" data-parallax="shrink">
+      <img class="hero-table-r-base" src="./brand_assests/Assets/right%20table2x@2x.png" alt="">
+      <a class="hero-linkedin-hotspot" href="https://www.linkedin.com/in/xirui-hu-185546170/" target="_blank" rel="noopener" aria-label="Connect with Xirui on LinkedIn">
+        <img class="hero-linkedin-sign" src="./brand_assests/Assets/Linkedin2x@2x.png" alt="">
+        <span class="hero-linkedin-shine" aria-hidden="true"></span>
+        <span class="hero-linkedin-tooltip">Connect on LinkedIn ↗</span>
+      </a>
+    </div>
+
+    <div class="hero-order-label" id="hero-order">
+      <span class="hero-order-text">Check out my UX menu</span>
+      <span class="hero-arrow">
+        <svg width="18" height="26" viewBox="0 0 18 26" fill="none">
+          <!-- thread, echoing the bead-curtain strands -->
+          <line x1="9" y1="0"    x2="9" y2="1.4"  stroke="#2a1a18" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="9" y1="6.6"  x2="9" y2="9"    stroke="#2a1a18" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="9" y1="15"   x2="9" y2="16.5" stroke="#2a1a18" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- bead 1 -->
+          <circle cx="9"    cy="4"    r="2.6"  fill="#b62824"/>
+          <circle cx="8.27" cy="3.27" r="0.73" fill="rgba(255,255,255,0.55)"/>
+          <!-- bead 2 -->
+          <circle cx="9"    cy="12"   r="3"    fill="#b62824"/>
+          <circle cx="8.16" cy="11.16" r="0.84" fill="rgba(255,255,255,0.55)"/>
+          <!-- chevron tip -->
+          <polyline points="5,17 9,24 13,17" fill="none" stroke="#b62824" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── MENU ── -->
+<section id="menu">
+  <div class="menu-card">
+
+    <!-- Row 1: Today's Special -->
+    <div class="menu-row-special">
+      <div class="menu-today-header">
+        <div class="menu-today-label">TODAY'S SPECIAL</div>
+      </div>
+      <div class="menu-special-content">
+        <img class="menu-cover-special" src="./brand_assests/COOKA New Cover.png" alt="Where Food Travels">
+        <div class="menu-special-bottom">
+          <div class="menu-project-body">
+            <span class="menu-eyebrow">MOBILE APP</span>
+            <h3 class="menu-proj-title">Where Food Travels</h3>
+            <p class="menu-blurb">Discover the origin stories behind the dishes people cook and share across cultures around the world.</p>
+          </div>
+          <div class="menu-action-row">
+            <span class="menu-price">
+              Free Sample
+              <svg width="26" height="18" viewBox="0 0 26 18" fill="none">
+                <line x1="0"    y1="9" x2="1.4"  y2="9" stroke="#FAEFE0" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="6.6"  y1="9" x2="9"    y2="9" stroke="#FAEFE0" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="15"   y1="9" x2="16.5" y2="9" stroke="#FAEFE0" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="4"     cy="9"    r="2.6"  fill="#FAEFE0"/>
+                <circle cx="3.27"  cy="8.27" r="0.73" fill="rgba(255,255,255,0.6)"/>
+                <circle cx="12"    cy="9"    r="3"    fill="#FAEFE0"/>
+                <circle cx="11.16" cy="8.16" r="0.84" fill="rgba(255,255,255,0.6)"/>
+                <polyline points="17,5 24,9 17,13" fill="none" stroke="#FAEFE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <a href="./cooking-case-study.html" class="menu-order-btn">Order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-row-divider"></div>
+
+    <!-- Row 2: Two projects in columns -->
+    <div class="menu-row-side">
+      <div class="menu-side-card">
+        <img class="menu-cover-side" src="./brand_assests/Boxdex Cover Image.png" alt="Blink Box Tracking App">
+        <div class="menu-side-body">
+          <span class="menu-eyebrow">MOBILE APP</span>
+          <h3 class="menu-proj-title menu-proj-title--sm">Blink Box Tracking App</h3>
+          <p class="menu-blurb">Track, trade and show your blind box collection effortlessly.</p>
+          <div class="menu-action-row">
+            <span class="menu-price">
+              Free Sample
+              <svg width="26" height="18" viewBox="0 0 26 18" fill="none">
+                <line x1="0"    y1="9" x2="1.4"  y2="9" stroke="#2a1a18" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="6.6"  y1="9" x2="9"    y2="9" stroke="#2a1a18" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="15"   y1="9" x2="16.5" y2="9" stroke="#2a1a18" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="4"     cy="9"    r="2.6"  fill="#b62824"/>
+                <circle cx="3.27"  cy="8.27" r="0.73" fill="rgba(255,255,255,0.55)"/>
+                <circle cx="12"    cy="9"    r="3"    fill="#b62824"/>
+                <circle cx="11.16" cy="8.16" r="0.84" fill="rgba(255,255,255,0.55)"/>
+                <polyline points="17,5 24,9 17,13" fill="none" stroke="#b62824" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <a href="./blink-box-case-study.html" class="menu-order-btn">Order</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-divider-v"></div>
+
+      <div class="menu-side-card">
+        <img class="menu-cover-side" src="./brand_assests/Home_Page01.png" alt="Monetization Transparency Research">
+        <div class="menu-side-body">
+          <span class="menu-eyebrow">WEB REDESIGN</span>
+          <h3 class="menu-proj-title menu-proj-title--sm">Monetization Transparency Research</h3>
+          <p class="menu-blurb">Untangling how monetization choices shape user trust.</p>
+          <div class="menu-action-row">
+            <span class="menu-price">
+              Free Sample
+              <svg width="26" height="18" viewBox="0 0 26 18" fill="none">
+                <line x1="0"    y1="9" x2="1.4"  y2="9" stroke="#2a1a18" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="6.6"  y1="9" x2="9"    y2="9" stroke="#2a1a18" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="15"   y1="9" x2="16.5" y2="9" stroke="#2a1a18" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="4"     cy="9"    r="2.6"  fill="#b62824"/>
+                <circle cx="3.27"  cy="8.27" r="0.73" fill="rgba(255,255,255,0.55)"/>
+                <circle cx="12"    cy="9"    r="3"    fill="#b62824"/>
+                <circle cx="11.16" cy="8.16" r="0.84" fill="rgba(255,255,255,0.55)"/>
+                <polyline points="17,5 24,9 17,13" fill="none" stroke="#b62824" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <a href="./monetization-case-study.html" class="menu-order-btn">Order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text-col">
+      <div class="about-header-row">
+        <div class="about-copy">
+          <span class="about-eyebrow">About Me</span>
+          <h2 class="about-title">Design meant<br>to be felt.</h2>
+          <p class="about-body">
+            A visual designer bringing an Eastern eye to Western brand-making —
+            grounded in cultural depth, a playful creative process and
+            storytelling that makes a difference.
+          </p>
+          <p class="about-body">Currently open to freelance and full-time opportunities.</p>
+        </div>
+
+        <!-- a bowl of tools — drag the logos around inside it -->
+        <div class="about-tools-bowl-wrap">
+          <div class="about-tools-bowl" id="tools-bowl">
+            <div class="about-tools-bowl-rim" aria-hidden="true"></div>
+            <button type="button" class="tool-chip tool-chip--figma" data-tool="figma" aria-label="Figma" title="Figma">
+              <img src="./brand_assests/Assets/Figma.png" alt="">
+            </button>
+            <button type="button" class="tool-chip tool-chip--ae" data-tool="after-effects" aria-label="After Effects" title="After Effects">
+              <img src="./brand_assests/Assets/After Effects.png" alt="">
+            </button>
+            <button type="button" class="tool-chip tool-chip--code" data-tool="code" aria-label="HTML, CSS and JavaScript" title="HTML / CSS / JS">&lt;/&gt;</button>
+            <button type="button" class="tool-chip tool-chip--ai" data-tool="illustrator" aria-label="Illustrator" title="Illustrator">
+              <img src="./brand_assests/Assets/Illustrator.png" alt="">
+            </button>
+            <button type="button" class="tool-chip tool-chip--ps" data-tool="photoshop" aria-label="Photoshop" title="Photoshop">
+              <img src="./brand_assests/Assets/Photoshop.png" alt="">
+            </button>
+            <button type="button" class="tool-chip tool-chip--maya" data-tool="maya" aria-label="Maya" title="Maya">
+              <img src="./brand_assests/Assets/autodesk-maya-logo-png_seeklogo-482401.png" alt="">
+            </button>
+            <button type="button" class="tool-chip tool-chip--procreate" data-tool="procreate" aria-label="Procreate" title="Procreate">
+              <img src="./brand_assests/Assets/Procreate.png" alt="">
+            </button>
+          </div>
+          <img class="about-tools-bowl-body" src="./brand_assests/Assets/bowlbody.png" alt="" aria-hidden="true">
+        </div>
+      </div>
+
+      <div class="about-skills-outer">
+        <div class="about-skills-grid">
+          <div class="about-skill-col">
+            <h4 class="about-skill-head">Disciplines</h4>
+            <ul class="about-skill-list">
+              <li>Visual Design</li>
+              <li>UI / UX</li>
+              <li>Interaction &amp; Motion</li>
+              <li>Illustration</li>
+              <li>Brand Identity</li>
+            </ul>
+          </div>
+          <div class="about-skill-col">
+            <h4 class="about-skill-head">Tools</h4>
+            <ul class="about-skill-list">
+              <li>Figma</li>
+              <li>After Effects</li>
+              <li>HTML / CSS / JS</li>
+              <li>Illustrator</li>
+              <li>Photoshop</li>
+              <li>Maya</li>
+              <li>Procreate</li>
+            </ul>
+          </div>
+          <div class="about-skill-col about-skill-col--strengths">
+            <h4 class="about-skill-head">Strengths</h4>
+            <ul class="about-skill-list">
+              <li>Relentless pursuit of excellent design</li>
+              <li>Detail-oriented by nature</li>
+              <li>Creative at heart — playful process, purposeful storytelling</li>
+              <li>Sharp at finding creative solutions</li>
+              <li>Collaborative by default</li>
+              <li>Always pushing for better</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CHECKOUT / CONTACT ── -->
+<section id="checkout">
+  <div class="checkout-inner">
+
+    <div class="checkout-form-col">
+      <h2 class="checkout-title">Let's cook<br>something<br>together.</h2>
+      <form id="contact-form" novalidate>
+        <div data-fs-success class="checkout-success"></div>
+        <div data-fs-error class="checkout-form-error"></div>
+        <div class="checkout-fields">
+          <div class="checkout-field">
+            <label class="checkout-label" for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="your name" class="checkout-input" data-fs-field>
+            <span data-fs-error="name" class="checkout-field-error"></span>
+          </div>
+          <div class="checkout-field checkout-field--last">
+            <label class="checkout-label" for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" class="checkout-input" data-fs-field>
+            <span data-fs-error="email" class="checkout-field-error">Please enter a valid email address (e.g. name@example.com).</span>
+          </div>
+          <button type="submit" class="checkout-btn" data-fs-submit-btn>Contact me</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="checkout-img-col">
+      <img src="./brand_assests/Assets/CheckOut--%402x.png" alt="" class="checkout-img">
+    </div>
+
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-head">
+      <span class="testimonials-eyebrow">Word of Mouth</span>
+      <h2 class="testimonials-title">Kind words from<br>the kitchen.</h2>
+      <p class="testimonials-lead">A few notes from people I've cooked with.</p>
+    </div>
+
+    <!-- Replace the quotes, names and roles below with real testimonials. -->
+    <ul class="testimonials-grid">
+
+      <li class="testimonial-card">
+        <svg class="testimonial-rating" width="92" height="16" viewBox="0 0 92 16" fill="none" role="img" aria-label="Five out of five">
+          <line x1="4" y1="8" x2="88" y2="8" stroke="#b62824" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+          <circle cx="8"  cy="8" r="4" fill="#b62824"/><circle cx="6.8"  cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="28" cy="8" r="4" fill="#b62824"/><circle cx="26.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="48" cy="8" r="4" fill="#b62824"/><circle cx="46.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="68" cy="8" r="4" fill="#b62824"/><circle cx="66.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="88" cy="8" r="4" fill="#b62824"/><circle cx="86.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+        </svg>
+        <blockquote class="testimonial-quote">
+          "Xirui pairs rare visual craft with a real sense for story. Every
+          hand-off came back polished, considered and a little bit delightful."
+        </blockquote>
+        <figcaption class="testimonial-by">
+          <span class="testimonial-name">Jordan Lee</span>
+          <span class="testimonial-role">Design Lead · Studio Name</span>
+        </figcaption>
+      </li>
+
+      <li class="testimonial-card">
+        <svg class="testimonial-rating" width="92" height="16" viewBox="0 0 92 16" fill="none" role="img" aria-label="Five out of five">
+          <line x1="4" y1="8" x2="88" y2="8" stroke="#b62824" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+          <circle cx="8"  cy="8" r="4" fill="#b62824"/><circle cx="6.8"  cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="28" cy="8" r="4" fill="#b62824"/><circle cx="26.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="48" cy="8" r="4" fill="#b62824"/><circle cx="46.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="68" cy="8" r="4" fill="#b62824"/><circle cx="66.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="88" cy="8" r="4" fill="#b62824"/><circle cx="86.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+        </svg>
+        <blockquote class="testimonial-quote">
+          "She turned a vague brief into a brand system the whole team could
+          run with. Fast, collaborative, and endlessly resourceful."
+        </blockquote>
+        <figcaption class="testimonial-by">
+          <span class="testimonial-name">Priya Nair</span>
+          <span class="testimonial-role">Product Manager · Company</span>
+        </figcaption>
+      </li>
+
+      <li class="testimonial-card">
+        <svg class="testimonial-rating" width="92" height="16" viewBox="0 0 92 16" fill="none" role="img" aria-label="Five out of five">
+          <line x1="4" y1="8" x2="88" y2="8" stroke="#b62824" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+          <circle cx="8"  cy="8" r="4" fill="#b62824"/><circle cx="6.8"  cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="28" cy="8" r="4" fill="#b62824"/><circle cx="26.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="48" cy="8" r="4" fill="#b62824"/><circle cx="46.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="68" cy="8" r="4" fill="#b62824"/><circle cx="66.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+          <circle cx="88" cy="8" r="4" fill="#b62824"/><circle cx="86.8" cy="6.8" r="1" fill="rgba(255,255,255,0.55)"/>
+        </svg>
+        <blockquote class="testimonial-quote">
+          "A designer who sweats the details without losing the big picture.
+          Working with Xirui made our product feel intentional."
+        </blockquote>
+        <figcaption class="testimonial-by">
+          <span class="testimonial-name">Marcus Feld</span>
+          <span class="testimonial-role">Founder · Startup</span>
+        </figcaption>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="footer">
+  <span class="footer-right">© 2026 Xirui Hu</span>
+</footer>
+
+<!-- ── GSAP ── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- ── CURTAIN (must run before main.js, no GSAP dependency) ── -->
+<script>
+(function () {
+  const overlay = document.getElementById('curtain-overlay');
+
+  if (new URLSearchParams(location.search).has('skipIntro')) {
+    overlay.style.display = 'none';
+    history.replaceState(null, '', location.pathname + location.hash);
+    return;
+  }
+
+  const canvas  = document.getElementById('curtain-canvas');
+  const ctx     = canvas.getContext('2d');
+
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  canvas.width  = W;
+  canvas.height = H;
+
+  const BEAD_R  = 4;
+  const GAP     = 3;
+  const UNIT    = BEAD_R * 2 + GAP;
+  const ROWS    = Math.ceil(H / UNIT) + 2;
+  const STR_W   = 13;
+  const NUM_STR = Math.floor(W / STR_W);
+
+  const RED    = '#b62824';
+  const THREAD = '#2a1a18';
+  const SHINE  = 'rgba(255,255,255,0.45)';
+
+  function makeStrings() {
+    return Array.from({ length: NUM_STR }, (_, i) => {
+      const side = i < NUM_STR / 2 ? -1 : 1;
+      const dist = side === -1 ? (NUM_STR / 2 - 1 - i) : (i - NUM_STR / 2);
+      return { x: (i + 0.5) * STR_W, side, dist, swingAngle: 0, sweepX: 0, opacity: 1, started: false };
+    });
+  }
+
+  let strings     = makeStrings();
+  let rafId       = null;
+  let globalStart = null;
+
+  const OPEN_DUR    = 2200;
+  const SWEEP_DELAY = 1400;
+  const SWEEP_DUR   = 1600;
+  const MAX_ANGLE   = 1.05;
+
+  const easeOutCubic   = t => 1 - Math.pow(1 - t, 3);
+  const easeInCubic    = t => t * t * t;
+  const easeInOutQuart = t => t < 0.5 ? 8*t*t*t*t : 1 - Math.pow(-2*t+2,4)/2;
+
+  function drawBead(x, y, color, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(x, y, BEAD_R, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(x - BEAD_R * 0.28, y - BEAD_R * 0.28, BEAD_R * 0.28, 0, Math.PI * 2);
+    ctx.fillStyle = SHINE;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawString(s) {
+    if (s.opacity <= 0) return;
+    const bx0 = s.x + s.sweepX;
+    for (let r = 0; r < ROWS; r++) {
+      const frac  = r / (ROWS - 1);
+      const angle = s.swingAngle * frac * frac;
+      const cy    = r * UNIT + BEAD_R;
+      const bx    = bx0 + Math.sin(angle) * cy;
+      drawBead(bx, cy, RED, s.opacity);
+      if (r < ROWS - 1) {
+        const nf  = (r + 1) / (ROWS - 1);
+        const na  = s.swingAngle * nf * nf;
+        const ncy = (r + 1) * UNIT + BEAD_R;
+        const nbx = bx0 + Math.sin(na) * ncy;
+        ctx.save();
+        ctx.globalAlpha = s.opacity * 0.6;
+        ctx.beginPath();
+        ctx.moveTo(bx, cy + BEAD_R);
+        ctx.lineTo(nbx, ncy - BEAD_R);
+        ctx.strokeStyle = THREAD;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    for (const s of strings) drawString(s);
+  }
+
+  function tick(ts) {
+    if (!globalStart) globalStart = ts;
+    const elapsed  = ts - globalStart;
+    let anyVisible = false;
+
+    for (const s of strings) {
+      if (!s.started) { anyVisible = true; continue; }
+      if (s.opacity <= 0) continue;
+      anyVisible = true;
+
+      s.swingAngle = s.side * MAX_ANGLE * easeOutCubic(Math.min(1, elapsed / OPEN_DUR));
+
+      if (elapsed > SWEEP_DELAY) {
+        const t  = Math.min(1, (elapsed - SWEEP_DELAY) / SWEEP_DUR);
+        s.sweepX  = s.side * (W * 0.7 + s.dist * 10) * easeInCubic(t);
+        s.opacity = 1 - easeInOutQuart(t);
+      }
+    }
+
+    render();
+
+    if (anyVisible) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      overlay.style.transition = 'opacity 0.35s ease';
+      overlay.style.opacity    = '0';
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        document.body.style.overflow = '';
+      }, 380);
+    }
+  }
+
+  function startCurtain() {
+    document.body.style.overflow = 'hidden';
+    globalStart = null;
+    strings.forEach(s => {
+      const delay = s.dist * 50 + Math.random() * 30;
+      setTimeout(() => { s.started = true; }, delay);
+    });
+    setTimeout(() => { rafId = requestAnimationFrame(tick); }, 20);
+  }
+
+  window.addEventListener('load', () => {
+    render();
+    setTimeout(startCurtain, 300);
+  });
+
+  window.addEventListener('resize', () => {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width  = W;
+    canvas.height = H;
+  });
+})();
+</script>
+
+<script>
+  window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  formspree('initForm', { formElement: '#contact-form', formId: 'mzdyyaln' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+
+<script src="main.js"></script>
+<script src="page-transitions.js"></script>
+</body>
+</html>
