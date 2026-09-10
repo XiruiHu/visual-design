@@ -523,7 +523,6 @@ body.veil-active #page-veil {
   position: absolute;
   inset: 10%;
   border-radius: 50%;
-  border: 1px solid rgba(250, 239, 224, 0.35);
   pointer-events: none;
 }
 
@@ -836,7 +835,7 @@ body.veil-active #page-veil {
 /* ── CHECKOUT ──────────────────────────────────────────────── */
 #checkout {
   position: relative;
-  padding: 80px 20px 60px;
+  padding: 80px 20px 140px;
   overflow: visible;
 }
 
@@ -852,6 +851,17 @@ body.veil-active #page-veil {
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.checkout-eyebrow {
+  display: block;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(182,40,36,0.55);
+  margin-bottom: 12px;
 }
 
 .checkout-title {
@@ -950,102 +960,6 @@ body.veil-active #page-veil {
   letter-spacing: 0.1em;
   color: rgba(182,40,36,0.55);
   margin-top: 4px;
-}
-
-/* ── TESTIMONIALS ──────────────────────────────────────────── */
-#testimonials {
-  position: relative;
-  z-index: 2;
-  padding: 20px 20px 120px;
-}
-
-.testimonials-inner {
-  max-width: calc(1200px - 40px);
-  margin: 0 auto;
-}
-
-.testimonials-head {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-bottom: 40px;
-}
-
-.testimonials-eyebrow {
-  font-family: 'EB Garamond', serif;
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: rgba(182,40,36,0.55);
-}
-
-.testimonials-title {
-  font-family: 'Angela', serif;
-  font-weight: 400;
-  font-size: clamp(34px, 9vw, 56px);
-  line-height: 1.0;
-  color: #b62824;
-  margin: 0;
-}
-
-.testimonials-lead {
-  font-family: 'EB Garamond', serif;
-  font-size: 18px;
-  line-height: 1.6;
-  color: #2A3A2A;
-}
-
-.testimonials-grid {
-  list-style: none;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
-
-.testimonial-card {
-  background: #E6DACA;
-  border: 2px solid #b62824;
-  padding: 24px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.testimonial-rating {
-  display: block;
-  flex-shrink: 0;
-}
-
-.testimonial-quote {
-  font-family: 'EB Garamond', serif;
-  font-style: italic;
-  font-size: 18px;
-  line-height: 1.6;
-  color: #2A3A2A;
-  margin: 0;
-}
-
-.testimonial-by {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: auto;
-}
-
-.testimonial-name {
-  font-family: 'EB Garamond', serif;
-  font-weight: 600;
-  font-size: 15px;
-  letter-spacing: 0.04em;
-  color: #b62824;
-}
-
-.testimonial-role {
-  font-family: 'EB Garamond', serif;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: rgba(42,58,42,0.7);
 }
 
 /* ── FOOTER ────────────────────────────────────────────────── */
@@ -1222,19 +1136,11 @@ body.veil-active #page-veil {
   }
 
   /* Checkout */
-  #checkout { padding: 120px 40px 60px; }
+  #checkout { padding: 120px 40px 200px; }
   .checkout-inner { max-width: calc(1200px - 160px); flex-direction: row; align-items: stretch; gap: 60px; }
   .checkout-form-col { flex: 0 0 40%; }
   .checkout-field--last { margin-bottom: 40px; }
   .checkout-img-col { display: flex; flex: 1; align-items: stretch; }
-
-  /* Testimonials */
-  #testimonials { padding: 40px 40px 200px; }
-  .testimonials-inner { max-width: calc(1200px - 160px); }
-  .testimonials-head { margin-bottom: 56px; }
-  .testimonials-lead { font-size: 20px; }
-  .testimonials-grid { grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .testimonial-quote { font-size: 17px; }
 
   /* Footer */
   #footer { padding: 18px 64px; font-size: 14px; }

@@ -502,7 +502,9 @@ body.cs-centered-layout .meta-item {
    study's split-layout #problem section, which shares this
    stylesheet, is unaffected */
 .cs-problem-compact {
-  padding: 56px var(--px) 48px;
+  /* bottom padding matches the 80px on every other .cs-section so the
+     gap into 02 Research is the same as every other section break */
+  padding: 56px var(--px) 80px;
 }
 .problem-row {
   display: flex;
@@ -563,7 +565,7 @@ body.cs-centered-layout .section-intro { font-size: 16px; }
   position: relative;
   flex: 0 0 540px;
   max-width: 540px;
-  min-height: 630px;
+  min-height: 520px;
 }
 .problem-statement-box .decision-label {
   color: var(--text-red);
@@ -580,7 +582,7 @@ body.cs-centered-layout .section-intro { font-size: 16px; }
    reads as a footnote rather than competing with the case study copy */
 .img-credit {
   display: block;
-  margin-top: 95px;
+  margin-top: 28px;
   font-family: var(--font-body);
   font-size: 12px;
   font-style: italic;
@@ -1587,7 +1589,7 @@ body.cs-centered-layout .section-intro { font-size: 16px; }
 
 .survey-thread {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 28px;
   margin: 8px 0 48px;
 }
@@ -2065,7 +2067,6 @@ body.cs-centered-layout .section-intro { font-size: 16px; }
 
 .stakeholder-quote {
   background: var(--card);
-  border-left: 3px solid var(--text-red);
   padding: 18px 24px;
   margin-bottom: 28px;
 }
@@ -2220,44 +2221,65 @@ body.cs-centered-layout .section-intro { font-size: 16px; }
   .framing-pain-grid { grid-template-columns: 1fr; }
 }
 
-.cluster-example {
-  display: flex;
-  align-items: center;
-  gap: 28px;
+.cluster-unfold {
   background: var(--card);
   border: 1px solid var(--border);
-  padding: 32px 36px;
+  padding: 4px 34px;
   margin-bottom: 40px;
-  flex-wrap: wrap;
 }
-.cluster-example-tap {
+.cluster-unfold-head {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0;
-  width: 150px;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 26px 0 22px;
+  border-bottom: 1px solid var(--border);
 }
-.cluster-example-label {
+.cluster-unfold-tap-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-red);
+}
+.cluster-unfold-tap {
   font-family: var(--font-heading);
-  font-size: 16px;
+  font-size: 24px;
   font-weight: 400;
-  line-height: 1.3;
   color: var(--text);
-  text-align: center;
 }
-.cluster-example-arrow {
+.cluster-unfold-list {
+  list-style: none;
+  counter-reset: cluster;
+  margin: 0;
+  padding: 0;
+}
+.cluster-unfold-list li {
+  counter-increment: cluster;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.cluster-unfold-list li:last-child {
+  border-bottom: none;
+}
+.cluster-unfold-list li::before {
+  content: counter(cluster, decimal-leading-zero);
   flex-shrink: 0;
-  font-size: 22px;
-  color: var(--muted-lo);
-}
-.cluster-example-list {
-  flex: 1;
-  min-width: 200px;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--text) 42%, transparent);
 }
 @media (max-width: 640px) {
-  .cluster-example { padding: 24px; }
-  .cluster-example-arrow { transform: rotate(90deg); }
+  .cluster-unfold { padding: 4px 22px; }
 }
 
 /* ─────────────────────────────────────────
@@ -2773,6 +2795,58 @@ body.cs-centered-layout .section-intro { font-size: 16px; }
 }
 
 /* ─────────────────────────────────────────
+   08 — PROTOTYPE (alt) — visual-style flow
+   Reuses the Step → Step → Step flow pattern
+   from #insights (.insight-process); each step
+   here carries a single wide board image.
+───────────────────────────────────────── */
+.style-evolution {
+  margin-bottom: 8px;
+}
+.style-evolution .section-intro {
+  margin-bottom: 24px;
+}
+
+.hifi-final-heading {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--text-red);
+  border-top: 1px solid var(--border);
+  padding-top: 40px;
+  margin: 56px 0 44px;
+}
+
+/* full strip of every final screen — one wide image kept at its native
+   ratio and scrolled horizontally, same mechanism as the
+   User Flow - MVP Features row (.field-visit-marquee--userflow) */
+.hifi-final-strip {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-bottom: 10px;
+  margin-bottom: 44px;
+}
+.hifi-final-strip-item {
+  margin: 0;
+  width: max-content;
+}
+.hifi-final-strip-item img {
+  display: block;
+  height: 460px;
+  width: auto;
+  max-width: none;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 900px) {
+  .hifi-final-strip-item img { height: 320px; }
+}
+
+/* ─────────────────────────────────────────
    08 — PROTOTYPE (alt) — hi-fi screen gallery
    Grouped by feature area; each group is its own
    horizontally scrollable row of captioned screens.
@@ -2784,8 +2858,8 @@ body.cs-centered-layout .section-intro { font-size: 16px; }
 }
 
 .hifi-group-label {
-  margin: 0 0 32px;
-  text-align: center;
+  margin: 0 0 52px;
+  text-align: left;
 }
 
 .hifi-row {
@@ -3069,7 +3143,7 @@ body.cs-centered-layout .section-intro { font-size: 16px; }
   transition: border-color 0.18s;
 }
 
-.toc-item:hover { border-left-color: rgba(42, 58, 42, 0.22); }
+.toc-item:hover { border-left-color: var(--text-red); }
 
 .toc-num {
   font-family: var(--font-body);
@@ -3091,8 +3165,20 @@ body.cs-centered-layout .section-intro { font-size: 16px; }
   line-height: 1.3;
 }
 
-.toc-item:hover .toc-num  { color: rgba(42, 58, 42, 0.75); }
-.toc-item:hover .toc-label { color: rgba(42, 58, 42, 0.95); }
+.toc-item:hover .toc-num  { color: var(--text-red); }
+.toc-item:hover .toc-label { color: var(--text-red); }
+
+/* utility "back to top" link — sits below the last section entry with a
+   divider so it reads as an action, not another section */
+.toc-top {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(42, 58, 42, 0.12);
+}
+.toc-top .toc-num { font-size: 13px; letter-spacing: 0; }
 
 /* hide on narrow viewports where the sidebar would crowd the layout */
 @media (max-width: 900px) {
@@ -3121,9 +3207,17 @@ body.cs-centered-layout .toc-sidebar {
 body.cs-centered-layout .toc-item {
   padding: 6px 10px;
 }
+body.cs-centered-layout .toc-top {
+  padding: 12px 10px 0;
+  margin-top: 6px;
+}
 body.cs-centered-layout .toc-num {
   font-size: 9px;
   letter-spacing: 0.15em;
+}
+body.cs-centered-layout .toc-top .toc-num {
+  font-size: 11px;
+  letter-spacing: 0;
 }
 body.cs-centered-layout .toc-label {
   font-size: 11px;
