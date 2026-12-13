@@ -18,7 +18,8 @@
   line-height: 0.88;
   color: var(--text);
   letter-spacing: -0.01em;
-  margin: 0 0 16px;
+  margin: 0;
+  text-transform: uppercase;
 }
 
 .resume-role {
@@ -27,8 +28,8 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.28em;
-  color: var(--muted-lo);
-  margin: 0;
+  color: rgba(182, 40, 36, 0.65);
+  margin: 0 0 16px;
 }
 
 .resume-header-right {
@@ -313,8 +314,8 @@
     padding: 0 0 14px;
     gap: 24px;
   }
-  .resume-name { font-size: 34px; line-height: 0.95; margin-bottom: 6px; }
-  .resume-role { font-size: 9px; letter-spacing: 0.16em; }
+  .resume-name { font-size: 34px; line-height: 0.95; margin-bottom: 0; }
+  .resume-role { font-size: 9px; letter-spacing: 0.16em; margin-bottom: 6px; }
   .resume-header-right { gap: 8px; }
   .resume-contact-list { gap: 2px; }
   .resume-contact-item { font-size: 10px; }

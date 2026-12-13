@@ -44,9 +44,9 @@ function buildNav() {
   const linkRow = document.createElement('div');
   linkRow.className = 'nav-link-row';
 
-  const CN_LABELS = { 'Work': '作品集', 'About': '关于我', 'Resume': '简历', 'Email Me': '邮件我' };
+  const CN_LABELS = { 'Work': '作品集', 'Visual Design': '视觉设计', 'About': '关于我', 'Resume': '简历', 'Email Me': '邮件我' };
 
-  ['Work', 'About', 'Resume', 'Email Me'].forEach((label, i) => {
+  ['Work', 'Visual Design', 'About', 'Resume', 'Email Me'].forEach((label, i) => {
     if (i !== 0) linkRow.appendChild(makeDoubleStrand());
     const a = document.createElement('a');
     a.href = '#';
@@ -113,6 +113,7 @@ function initHamburger() {
       closeMenu();
       setTimeout(() => {
         if (s === 'Work')     scrollToEl(document.getElementById('menu'));
+        if (s === 'Visual Design') window.location.href = './visual-design.html';
         if (s === 'About')    scrollToEl(document.getElementById('about'));
         if (s === 'Resume')   window.location.href = './resume.html';
         if (s === 'Email Me') window.location.href = 'mailto:huxirui24@gmail.com';
@@ -288,6 +289,7 @@ function initNavLinks() {
       e.preventDefault();
       const s = a.dataset.section;
       if (s === 'Work')     scrollToEl(document.getElementById('menu'));
+      if (s === 'Visual Design') window.location.href = './visual-design.html';
       if (s === 'About')    scrollToEl(document.getElementById('about'));
       if (s === 'Resume')   window.location.href = './resume.html';
       if (s === 'Email Me') window.location.href = 'mailto:huxirui24@gmail.com';

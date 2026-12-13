@@ -1,0 +1,598 @@
+/* Visual Design · shares typography and brand colours with the existing portfolio */
+.visual-page {
+  background: #E6DACA;
+  color: #2A3A2A;
+  min-height: 100vh;
+  font-family: 'EB Garamond', Georgia, serif
+}
+
+.visual-intro {
+  padding: 72px var(--px, clamp(20px, 6vw, 90px)) 56px;
+  border-bottom: 1px solid var(--border, rgba(42, 58, 42, .14));
+  display: flex;
+  align-items: flex-end;
+  min-height: 320px;
+  box-sizing: border-box
+}
+
+.visual-header-name {
+  min-width: 0
+}
+
+.visual-design-title {
+  font-family: 'Angela', 'EB Garamond', serif;
+  font-size: clamp(56px, 8vw, 100px);
+  font-weight: 400;
+  line-height: .88;
+  color: var(--text, #2A3A2A);
+  letter-spacing: -.01em;
+  margin: 0;
+  text-transform: uppercase;
+  line-height: 1
+}
+
+.visual-design-title span {
+  display: block;
+}
+
+.visual-role {
+  font-family: 'EB Garamond', serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .28em;
+  color: rgba(182, 40, 36, .65);
+  margin: 0 0 16px
+}
+
+.visual-gallery-section {
+  max-width: 1510px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6vw, 90px) 120px
+}
+
+.visual-toolbar {
+  border-top: 1px solid #2A3A2A;
+  padding: 22px 0 25px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px
+}
+
+/* Category filters — match the site's raised rectangular buttons */
+/* Category filters — same styling as homepage .menu-order-btn */
+.visual-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.visual-filter {
+  appearance: none;
+  background: #FAEFE0;
+  color: #b62824;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 20px;
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: normal;
+  line-height: normal;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+
+.visual-filter:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+}
+
+.visual-filter:active {
+  background: #8a1e1b;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+  transition: none;
+}
+
+/* Keep the current selection visible without changing the button shape. */
+.visual-filter.active,
+.visual-filter[aria-pressed="true"] {
+  background: #b62824;
+  color: #FAEFE0;
+}
+
+.visual-filter:focus-visible {
+  outline: 2px solid #2A3A2A;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visual-filter {
+    transition: none;
+  }
+}
+
+.visual-count {
+  white-space: nowrap;
+  padding-top: 11px;
+  font-size: 14px;
+  opacity: .75
+}
+
+.visual-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px 20px
+}
+
+.visual-card {
+  min-width: 0
+}
+
+.visual-card-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  display: block
+}
+
+.visual-card-art {
+  aspect-ratio: 4/3;
+  background: var(--art-bg, #C6B48C);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(42, 58, 42, .07)
+}
+
+.visual-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s
+}
+
+.visual-card-btn:hover img {
+  transform: scale(1.035)
+}
+
+.visual-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+  height: 100%;
+  color: var(--art-ink, #2A3A2A);
+  position: relative
+}
+
+.visual-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid currentColor;
+  opacity: .35
+}
+
+.visual-placeholder-symbol {
+  font-size: clamp(48px, 6vw, 90px);
+  line-height: 1;
+  opacity: .75
+}
+
+.visual-placeholder-caption {
+  font-family: 'AlternateGothic', Arial, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  font-size: 14px
+}
+
+.visual-card-info {
+  padding-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px
+}
+
+.visual-card-title {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1
+}
+
+.visual-card-category {
+  color: #B62824;
+  font-family: 'AlternateGothic', Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  margin-top: 5px
+}
+
+.visual-card-arrow {
+  font-size: 22px;
+  transition: transform .2s
+}
+
+.visual-card-btn:hover .visual-card-arrow {
+  transform: translate(3px, -3px)
+}
+
+.visual-lightbox[hidden] {
+  display: none !important
+}
+
+.visual-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background: #E6DACA;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 3vw, 40px);
+  color: #2A3A2A
+}
+
+.visual-lightbox-top,
+.visual-lightbox-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  min-height: 45px
+}
+
+.visual-lightbox-close,
+.visual-lightbox-arrow {
+  background: none;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  font: inherit
+}
+
+.visual-lightbox-close {
+  font-size: 19px
+}
+
+.visual-lightbox-close span {
+  font-size: 30px;
+  vertical-align: middle;
+  margin-left: 12px
+}
+
+.visual-lightbox-stage {
+  display: grid;
+  grid-template-columns: 55px minmax(0, 1fr) 55px;
+  gap: 10px;
+  align-items: center;
+  flex: 1;
+  min-height: 0
+}
+
+.visual-lightbox-arrow {
+  font-size: 34px;
+  height: 70px
+}
+
+.visual-lightbox-content {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+
+.visual-lightbox-content img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain
+}
+
+.visual-lightbox-content .visual-placeholder {
+  height: min(65vh, 650px);
+  max-width: 850px
+}
+
+.visual-lightbox-bottom {
+  padding-top: 16px
+}
+
+.visual-lightbox-bottom h2 {
+  font-size: 23px;
+  font-weight: 400
+}
+
+.visual-lightbox-bottom span {
+  font-size: 16px;
+  color: #B62824
+}
+
+.visual-card-btn:focus-visible,
+.visual-lightbox button:focus-visible,
+.cs-back:focus-visible,
+.cs-nav-logo:focus-visible {
+  outline: 2px solid #B62824;
+  outline-offset: 4px
+}
+
+@media(max-width:950px) {
+  .visual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .visual-toolbar {
+    flex-direction: column;
+    gap: 4px
+  }
+}
+
+@media(max-width:560px) {
+  .visual-grid {
+    grid-template-columns: 1fr;
+    gap: 28px
+  }
+
+  .visual-name {
+    font-size: clamp(42px, 11vw, 64px)
+  }
+
+  .visual-role {
+    font-size: 9px;
+    letter-spacing: .16em;
+    margin-bottom: 6px
+  }
+
+  .visual-intro {
+    min-height: 220px;
+    padding-top: 56px;
+    padding-bottom: 40px
+  }
+
+  .visual-lightbox-stage {
+    grid-template-columns: 27px minmax(0, 1fr) 27px;
+    gap: 3px
+  }
+
+  .visual-lightbox-arrow {
+    font-size: 24px
+  }
+
+  .visual-lightbox-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  .visual-card-art img,
+  .visual-card-arrow {
+    transition: none
+  }
+}
+
+/* Exact navigation styling from resume page / cooking-case-study.css.
+   Scoped here to keep this update self-contained. */
+.cs-nav {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  height: 56px;
+  border-bottom: 1px solid var(--border, rgba(42, 58, 42, .14));
+  position: sticky;
+  top: 0;
+  z-index: 400;
+  background: var(--bg, #E6DACA)
+}
+
+.cs-nav-logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: .9;
+  transition: opacity .2s;
+  margin-right: 10px
+}
+
+.cs-nav-logo:hover {
+  opacity: 1
+}
+
+.cs-nav-logo img {
+  height: 30px;
+  width: auto;
+  display: block
+}
+
+.cs-nav-label {
+  font-family: var(--font-heading, 'AlternateGothic', sans-serif);
+  font-size: 13px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted, #2A3A2A);
+  flex: 1;
+  text-align: center
+}
+
+.cs-back {
+  font-family: 'EB Garamond', serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--text-red, #b62824);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 1em;
+  line-height: 1
+}
+
+.cs-back-en,
+.cs-back-cn {
+  display: block;
+  flex-shrink: 0;
+  line-height: 1;
+  text-align: center;
+  transition: transform .32s cubic-bezier(.25, .46, .45, .94)
+}
+
+.cs-back-cn {
+  font-family: 'GuDianKeBen', serif;
+  text-transform: none;
+  letter-spacing: .06em
+}
+
+.cs-back:hover .cs-back-en,
+.cs-back:hover .cs-back-cn {
+  transform: translateY(-100%)
+}
+
+/* Explicit header rules; match the latest Resume design */
+.visual-page main#main>header.visual-intro {
+  padding: 72px var(--px, clamp(20px, 6vw, 90px)) 56px;
+  min-height: 320px;
+  max-width: none;
+  margin: 0;
+  border-bottom: 1px solid var(--border, rgba(42, 58, 42, .14));
+  display: flex;
+  align-items: flex-end;
+}
+
+.visual-page main#main .visual-header-name>p.visual-role {
+  color: rgba(182, 40, 36, .65);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  margin: 0 0 16px;
+}
+
+.visual-page main#main .visual-header-name>h1.visual-name {
+  font-family: 'Angela', 'EB Garamond', serif;
+  font-size: clamp(56px, 8vw, 100px);
+  font-weight: 400;
+  line-height: .88;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--text, #2A3A2A);
+}
+
+@media (max-width: 560px) {
+  .visual-page main#main>header.visual-intro {
+    min-height: 220px;
+    padding-top: 56px;
+    padding-bottom: 40px;
+  }
+
+  .visual-page main#main .visual-header-name>p.visual-role {
+    font-size: 9px;
+    letter-spacing: .16em;
+    margin-bottom: 6px;
+  }
+
+  .visual-page main#main .visual-header-name>h1.visual-name {
+    font-size: clamp(42px, 11vw, 64px);
+  }
+}
+
+/* Social Media posters: preserve original portrait dimensions. */
+.visual-card--poster .visual-card-art {
+  aspect-ratio: auto;
+  display: block;
+}
+
+.visual-card--poster .visual-card-art img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Category landing view: individual artwork appears only after selecting a category. */
+.visual-category-symbol {
+  font-family: 'Angela', 'EB Garamond', serif;
+  font-size: clamp(70px, 10vw, 140px);
+  line-height: 1;
+}
+
+/* Social Media artwork: centre the entire image within its card.
+   Tall designs (including Casamorati) stay fully visible without cropping. */
+.visual-card--poster .visual-card-art {
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.visual-card--poster .visual-card-art img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+
+/* Freelance artworks: fill the entire width of their card without cropping.
+   The other gallery categories retain their existing presentation. */
+.visual-gallery-section:has(.visual-filter[data-filter="freelance"].active)
+  .visual-card--poster .visual-card-art {
+  aspect-ratio: auto;
+  display: block;
+  padding: 12px; /* Match the Social Media artwork padding */
+  box-sizing: border-box;
+}
+
+.visual-gallery-section:has(.visual-filter[data-filter="freelance"].active)
+  .visual-card--poster .visual-card-art img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  transform: none;
+}
+
+.visual-gallery-section:has(.visual-filter[data-filter="freelance"].active)
+  .visual-card--poster .visual-card-btn:hover img {
+  transform: none;
+}
+
+/* Freelance selected: use two columns across the full gallery width. */
+.visual-gallery-section:has(.visual-filter[data-filter="freelance"].active) .visual-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 560px) {
+  .visual-gallery-section:has(.visual-filter[data-filter="freelance"].active) .visual-grid {
+    grid-template-columns: 1fr;
+  }
+}

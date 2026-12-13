@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected visual design work by Xirui Hu — social media, freelance, branding, illustration, posters and personal projects.">
+  <title>Visual Design — Xirui Hu</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="visual-design.css?v=6">
+</head>
+<body class="visual-page veil-active">
+  <div id="page-veil" aria-hidden="true"></div>
+  <!-- Navigation matches resume.html -->
+  <nav class="cs-nav" aria-label="Page navigation">
+    <a href="./index.html" class="cs-nav-logo" aria-label="Xirui Hu — home">
+      <img src="./brand_assests/AaGuDianKeBenSongYouMoBan/NewNewNewLogo.png" alt="Xirui Hu">
+    </a>
+    <span class="cs-nav-label">Visual Design</span>
+    <a href="./index.html?skipIntro=1" class="cs-back" aria-label="Exit to home">
+      <span class="cs-back-en">Exit</span>
+      <span class="cs-back-cn" lang="zh">退出</span>
+    </a>
+  </nav>
+
+  <main id="main">
+    <header class="visual-intro" aria-labelledby="visual-title">
+      <div class="visual-header-name">
+        <p class="visual-role">GRAPHIC DESIGN · ILLUSTRATION · CREATIVE WORK</p>
+        <h1 id="visual-title" class="visual-design-title">VISUAL<span>DESIGN</span></h1>
+      </div>
+    </header>
+    <section class="visual-gallery-section" aria-label="Visual design portfolio">
+      <div class="visual-toolbar">
+        <div class="visual-filters" role="group" aria-label="Filter work by category">
+          <button type="button" class="visual-filter active" data-filter="all" aria-pressed="true">All work</button>
+          <button type="button" class="visual-filter" data-filter="social-media" aria-pressed="false">Social Media</button>
+          <button type="button" class="visual-filter" data-filter="freelance" aria-pressed="false">Freelance</button>
+          <button type="button" class="visual-filter" data-filter="branding" aria-pressed="false">Branding</button>
+          <button type="button" class="visual-filter" data-filter="illustration" aria-pressed="false">Illustration</button>
+          <button type="button" class="visual-filter" data-filter="posters-print" aria-pressed="false">Posters &amp; Print</button>
+          <button type="button" class="visual-filter" data-filter="personal-projects" aria-pressed="false">Personal Projects</button>
+        </div>
+        <span class="visual-count" id="visual-count" aria-live="polite"></span>
+      </div>
+      <div id="visual-grid" class="visual-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+
+  <div class="visual-lightbox" id="visual-lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer" aria-hidden="true" hidden>
+    <div class="visual-lightbox-top">
+      <span id="visual-lightbox-index"></span>
+      <button type="button" id="visual-lightbox-close" class="visual-lightbox-close" aria-label="Close artwork">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="visual-lightbox-stage">
+      <button class="visual-lightbox-arrow" id="visual-prev" aria-label="Previous artwork">←</button>
+      <div class="visual-lightbox-content" id="visual-lightbox-content"></div>
+      <button class="visual-lightbox-arrow" id="visual-next" aria-label="Next artwork">→</button>
+    </div>
+    <div class="visual-lightbox-bottom"><h2 id="visual-lightbox-title"></h2><span id="visual-lightbox-category"></span></div>
+  </div>
+  <script src="visual-design.js?v=9"></script>
+  <script src="page-transitions.js"></script>
+</body>
+</html>
