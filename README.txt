@@ -1,1 +1,0 @@
-Copy visual-design.html, visual-design.js, visual-design.css, and the visual-design-assets folder into your existing website directory. Replace matching files. This update adds CooKit and KIKS Magazine to Freelance while retaining the Social Media items, category landing page and existing styling.
